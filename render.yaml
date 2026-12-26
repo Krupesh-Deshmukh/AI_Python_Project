@@ -1,0 +1,22 @@
+# Render Blueprint — One-click deploy for TalentLens AI (FastAPI + scikit-learn + Frontend)
+services:
+  - type: web
+    name: talentlens-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r backend/requirements.txt && python backend/scripts/train_model.py
+    startCommand: uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: APP_ENV
+        value: production
+      - key: MAX_UPLOAD_MB
+        value: "5"
+      - key: DATABASE_PATH
+        value: data/talentlens.db
+      - key: LOG_LEVEL
+        value: INFO
+      - key: CORS_ORIGINS
+        value: https://talentlens-ai-2026.web.app,https://talentlens-ai-2026.firebaseapp.com,http://127.0.0.1:8000,http://localhost:8000

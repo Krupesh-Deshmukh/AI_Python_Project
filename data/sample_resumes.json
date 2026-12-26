@@ -1,0 +1,34 @@
+[
+  {
+    "id": "ml-fresher",
+    "label": "ML / AI Engineer Fresher",
+    "candidate_name": "Priya Sharma",
+    "target_role": "Machine Learning Engineer",
+    "resume_text": "Priya Sharma\nEmail: priya.sharma@example.com | Phone: +91 98765 43210 | LinkedIn: linkedin.com/in/priya-sharma-ml | GitHub: github.com/priyasharma\n\nSummary\nMachine Learning Engineer focused on building end-to-end NLP and predictive analytics pipelines in Python. Experienced in scikit-learn, PyTorch, FastAPI deployment, and reproducible experiment tracking.\n\nTechnical Skills\nPython, Machine Learning, Deep Learning, Natural Language Processing, scikit-learn, PyTorch, TensorFlow, Pandas, NumPy, SQL, FastAPI, Docker, Git, Hugging Face, XGBoost, Jupyter\n\nExperience\nMachine Learning Intern — NovaData Labs (Jan 2026 – Jun 2026)\n- Engineered a TF-IDF and Logistic Regression ticket-classification pipeline achieving 91% F1-score across 18,000 support logs.\n- Reduced inference latency by 42% by vectorizing preprocessing with NumPy and serving predictions through FastAPI and Docker.\n- Automated stratified cross-validation reports and confusion matrix visualizations to guide stakeholder review.\n\nProjects\nSmart Medical Note Triage (Python, PyTorch, Hugging Face, FastAPI)\n- Fine-tuned a lightweight transformer model on 6,500 labeled clinical summaries, improving triage recall by 19% over the baseline.\n- Built a REST API returning confidence scores, top keywords, and error analysis metrics.\n\nCustomer Churn Predictor (scikit-learn, XGBoost, Pandas, SQL)\n- Trained and compared 4 classification models with SHAP feature importance, cutting false negatives by 24%.\n\nEducation\nB.Tech in Computer Science & AI — National Institute of Technology (2022 – 2026) | CGPA: 8.9/10\n\nCertifications\nDeepLearning.AI Machine Learning Specialization (2025)\nAWS Academy Cloud Foundations (2025)",
+    "job_description": "We are hiring a Machine Learning Engineer to design, train, evaluate, and deploy production NLP and classification models. Required skills: Python, Machine Learning, scikit-learn, PyTorch, TensorFlow, Deep Learning, Natural Language Processing, Docker, FastAPI, SQL, Git, MLOps, AWS, Kubernetes, Pandas, NumPy. Candidates should have experience measuring F1-score, optimizing inference latency, and collaborating on model monitoring pipelines."
+  },
+  {
+    "id": "fullstack-dev",
+    "label": "Full-Stack Web Developer",
+    "candidate_name": "Arjun Mehta",
+    "target_role": "Full-Stack Developer",
+    "resume_text": "Arjun Mehta\narjun.mehta@example.com | +91 91234 56789 | github.com/arjunmehta | linkedin.com/in/arjun-mehta\n\nObjective\nFull-Stack Developer specializing in modern TypeScript, React, Node.js, and Python FastAPI web applications backed by PostgreSQL.\n\nSkills\nJavaScript, TypeScript, React, Next.js, Tailwind CSS, HTML, CSS, Node.js, Express.js, Python, FastAPI, PostgreSQL, SQL, MongoDB, Redis, REST APIs, Docker, Git, CI/CD, Agile\n\nExperience\nSoftware Developer Intern — Orbit Cloud Apps (May 2025 – Nov 2025)\n- Built 14 reusable React + TypeScript dashboard components, accelerating feature delivery by 30%.\n- Designed REST APIs with Node.js and PostgreSQL handling 12,000+ daily requests with 99.9% uptime.\n- Implemented JWT authentication, Redis caching, and GitHub Actions CI/CD pipelines, lowering average response time from 410ms to 165ms.\n\nProjects\nTeamPulse — Real-Time Kanban Workspace (Next.js, FastAPI, PostgreSQL, Docker)\n- Architected full-stack task management app supporting 500 concurrent users with WebSockets and role-based permissions.\n- Added automated Pytest and Jest unit tests reaching 86% code coverage.\n\nEducation\nMaster of Computer Applications (MCA) — Pune Institute of Computing (2024 – 2026) | CGPA: 8.6/10\n\nCertifications\nMeta Front-End Developer Certificate (2024)",
+    "job_description": "Seeking a Full-Stack Developer proficient in React, TypeScript, JavaScript, Node.js, Python, SQL, PostgreSQL, REST APIs, Git, Docker, AWS, and CI/CD. You will build end-to-end web features, optimize database queries, implement authentication, write automated tests, and collaborate with UI/UX designers in Agile sprints."
+  },
+  {
+    "id": "data-analyst",
+    "label": "Data Analyst",
+    "candidate_name": "Neha Kulkarni",
+    "target_role": "Data Analyst",
+    "resume_text": "Neha Kulkarni\nneha.kulkarni@example.com | +91 99887 76655 | linkedin.com/in/neha-kulkarni-data\n\nSummary\nAnalytical Data Analyst experienced in turning raw transactional datasets into interactive Power BI and Tableau dashboards, SQL pipelines, and clear executive insights.\n\nSkills\nSQL, Excel, Python, Pandas, NumPy, Power BI, Tableau, Data Visualization, Statistics, A/B Testing, ETL, Google Analytics, Jupyter\n\nExperience\nData Analyst Intern — RetailPulse Analytics (Jun 2025 – Dec 2025)\n- Automated weekly sales and inventory KPI reporting in Power BI and SQL, saving 12 hours of manual Excel effort every week.\n- Conducted A/B testing on checkout flow changes across 45,000 sessions, identifying a 7.4% conversion uplift.\n- Built cohort retention models in Python Pandas to forecast seasonal demand within 5% MAPE.\n\nProjects\nE-Commerce Revenue & Funnel Dashboard (Tableau, SQL, Excel)\n- Analyzed 120,000+ order records to expose top 3 drop-off stages and recommend pricing bundles.\n\nEducation\nB.Sc. Data Science — Mumbai University (2022 – 2025) | 8.7 CGPA",
+    "job_description": "Looking for a Data Analyst with strong SQL, Excel, Python, Pandas, Power BI, Tableau, Statistics, and Data Visualization skills. Bonus experience includes Looker, A/B Testing, ETL workflows, Google Analytics, and executive KPI dashboarding."
+  },
+  {
+    "id": "weak-draft",
+    "label": "Early Draft (Needs Polish)",
+    "candidate_name": "Rohan Verma",
+    "target_role": "Backend Developer",
+    "resume_text": "Rohan Verma\nrohan@example.com\n\nI am a hardworking student looking for a good job in a reputed company where I can use my knowledge and grow my career. I know computer basics, Python, HTML, and some database work.\n\nMy work:\n- Helped make a college website project.\n- Worked on a small Python script for assignments.\n- Responsible for database tasks and presentations.\n\nEducation\nBachelor of Computer Applications (2023 – 2026)",
+    "job_description": "Backend Developer needed to design scalable REST APIs using Python, FastAPI, PostgreSQL, SQL, Docker, Redis, Git, Linux, and JWT authentication. Must write unit tests, optimize queries, and deploy cloud-ready microservices."
+  }
+]

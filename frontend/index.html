@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TalentLens AI — Smart AI Resume Analyzer &amp; Career Matcher</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="description" content="Cinematic, explainable Python NLP &amp; Machine Learning platform for resume analysis, ATS readiness scoring, skill-gap intelligence, and career track matching." />
+
+  <!-- Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS & Chart.js -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+
+  <!-- Custom Cinematic & A4 Print Stylesheets -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/print.css" />
+</head>
+<body>
+  <!-- Ambient Cinematic Backdrop -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-orb ambient-orb-3"></div>
+  </div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <!-- Sticky Glass Navigation -->
+  <header class="site-header">
+    <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <a href="#home" data-view-target="home" class="flex items-center gap-2.5 shrink-0">
+        <img src="assets/favicon.svg" alt="TalentLens AI logo" class="w-9 h-9 rounded-xl shadow-md" />
+        <div class="leading-tight">
+          <div class="font-display font-bold text-base tracking-tight" style="color:var(--text-primary)">TalentLens <span class="text-gradient">AI</span></div>
+          <div class="text-[10px] font-mono uppercase tracking-wider" style="color:var(--text-muted)">Python • NLP • ML</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1" aria-label="Primary Navigation">
+        <button class="nav-pill active" data-view-target="home">Dashboard</button>
+        <button class="nav-pill" data-view-target="demo">Live AI Demo</button>
+        <button class="nav-pill" data-view-target="insights">Model Insights</button>
+        <button class="nav-pill" data-view-target="history">History</button>
+        <button class="nav-pill" data-view-target="report">Project Report</button>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" type="button" class="btn-secondary !p-2.5 !rounded-xl" title="Toggle Dark / Light Theme" aria-label="Toggle theme">
+          <svg id="icon-sun" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="hidden sm:inline-flex btn-primary !py-2 !px-4 !text-sm" data-view-target="demo">
+          Analyze Resume
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+
+        <button id="mobile-menu-toggle" type="button" class="md:hidden btn-secondary !p-2.5 !rounded-xl" aria-label="Open menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer md:hidden">
+    <button class="nav-pill text-left active" data-view-target="home">Dashboard</button>
+    <button class="nav-pill text-left" data-view-target="demo">Live AI Demo</button>
+    <button class="nav-pill text-left" data-view-target="insights">Model Insights</button>
+    <button class="nav-pill text-left" data-view-target="history">History</button>
+    <button class="nav-pill text-left" data-view-target="report">Project Report</button>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20">
+
+    <!-- ===================================================================
+         VIEW 1: HOME / CINEMATIC DASHBOARD
+         =================================================================== -->
+    <section id="view-home" class="app-view active space-y-16">
+
+      <!-- Cinematic Hero -->
+      <div class="grid lg:grid-cols-12 gap-10 items-center pt-4 lg:pt-8">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-medium" style="background:var(--brand-gradient-soft);border:1px solid var(--border-glow);color:var(--text-primary)">
+            <span class="pulse-dot"></span>
+            <span id="backend-status-text">Connecting to Python AI Backend...</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.06]">
+            See Your Resume Through <span class="text-gradient">Recruiter AI Eyes</span>
+          </h1>
+
+          <p class="text-base sm:text-lg max-w-2xl leading-relaxed" style="color:var(--text-secondary)">
+            TalentLens AI combines <strong>TF-IDF Cosine Similarity</strong>, a trained <strong>Logistic Regression</strong> career-track classifier, and taxonomy-driven skill-gap intelligence—running live on a modular Python FastAPI backend with zero fake scores.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button type="button" class="btn-primary !px-6 !py-3.5" data-view-target="demo">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m12 3 1.9 5.8L20 10.7l-5 3.6 1.9 6.2L12 16.8l-4.9 3.7L9 14.3l-5-3.6 6.1-1.9z"/></svg>
+              Launch Live AI Demo
+            </button>
+            <button type="button" class="btn-secondary !px-5 !py-3.5" data-view-target="report">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+              Open Project Report
+            </button>
+            <button type="button" class="btn-secondary !px-5 !py-3.5" data-action="print-report">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              Print / Save PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Telemetry Glass Showcase -->
+        <div class="lg:col-span-5">
+          <div class="glass-card-strong p-6 space-y-5 relative overflow-hidden">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono uppercase tracking-widest" style="color:var(--accent-cyan)">Live System Telemetry</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded-full" style="background:rgba(16,185,129,0.16);color:#34d399">scikit-learn • offline ready</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3.5">
+              <div class="p-4 rounded-2xl" style="background:var(--bg-input);border:1px solid var(--border-subtle)">
+                <div class="text-xs" style="color:var(--text-muted)">Hold-Out Accuracy</div>
+                <div id="stat-model-acc" class="font-display text-2xl sm:text-3xl font-bold mt-1 text-gradient">—</div>
+              </div>
+              <div class="p-4 rounded-2xl" style="background:var(--bg-input);border:1px solid var(--border-subtle)">
+                <div class="text-xs" style="color:var(--text-muted)">Career Tracks</div>
+                <div id="stat-roles-indexed" class="font-display text-2xl sm:text-3xl font-bold mt-1" style="color:var(--text-primary)">10</div>
+              </div>
+              <div class="p-4 rounded-2xl" style="background:var(--bg-input);border:1px solid var(--border-subtle)">
+                <div class="text-xs" style="color:var(--text-muted)">Skills Indexed</div>
+                <div id="stat-skills-indexed" class="font-display text-2xl sm:text-3xl font-bold mt-1" style="color:var(--text-primary)">—</div>
+              </div>
+              <div class="p-4 rounded-2xl" style="background:var(--bg-input);border:1px solid var(--border-subtle)">
+                <div class="text-xs" style="color:var(--text-muted)">Saved Scans (SQLite)</div>
+                <div id="stat-total-analyses" class="font-display text-2xl sm:text-3xl font-bold mt-1" style="color:var(--accent-emerald)">0</div>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl flex items-center justify-between text-xs" style="background:var(--brand-gradient-soft);border:1px solid var(--border-glow)">
+              <span style="color:var(--text-secondary)">Average Recorded ATS Score</span>
+              <span id="stat-avg-ats" class="font-mono font-semibold" style="color:var(--text-primary)">—</span>
+            </div>
+
+            <div class="flex flex-wrap gap-2 text-[11px] font-mono" style="color:var(--text-muted)">
+              <span class="px-2.5 py-1 rounded-lg" style="background:var(--bg-input);border:1px solid var(--border-subtle)">FastAPI</span>
+              <span class="px-2.5 py-1 rounded-lg" style="background:var(--bg-input);border:1px solid var(--border-subtle)">TF-IDF</span>
+              <span class="px-2.5 py-1 rounded-lg" style="background:var(--bg-input);border:1px solid var(--border-subtle)">Cosine Sim</span>
+              <span class="px-2.5 py-1 rounded-lg" style="background:var(--bg-input);border:1px solid var(--border-subtle)">LogReg</span>
+              <span class="px-2.5 py-1 rounded-lg" style="background:var(--bg-input);border:1px solid var(--border-subtle)">SQLite</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Problem vs Proposed Solution -->
+      <div class="grid md:grid-cols-2 gap-6 reveal">
+        <div class="glass-card p-6 sm:p-7 space-y-3">
+          <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider" style="color:var(--accent-rose)">
+            <span>●</span> Real-World Problem
+          </div>
+          <h2 class="font-display text-2xl font-bold">Why Students Lose Out Before Interviews</h2>
+          <p class="text-sm leading-relaxed" style="color:var(--text-secondary)">
+            Modern hiring pipelines rely on Applicant Tracking Systems (ATS) that filter resumes by keyword alignment, structure, and measurable impact. Freshers often get silently rejected without knowing whether they missed core technical skills, applied to the wrong career track, or used weak phrasing.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 sm:p-7 space-y-3" style="border-color:var(--border-glow)">
+          <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider" style="color:var(--accent-emerald)">
+            <span>●</span> Our Explainable AI Solution
+          </div>
+          <h2 class="font-display text-2xl font-bold">Transparent Scoring &amp; Instant Roadmaps</h2>
+          <p class="text-sm leading-relaxed" style="color:var(--text-secondary)">
+            TalentLens AI parses real PDF/DOCX/TXT resumes, normalizes technical synonyms (like <span class="font-mono">sklearn → scikit-learn</span>), predicts best-fit roles via calibrated ML probabilities, computes exact JD cosine similarity, and explains every single point earned—100% locally with no paid API lock-in.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bento Features Grid -->
+      <div class="space-y-6 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <div class="text-xs font-mono uppercase tracking-widest mb-1" style="color:var(--accent-cyan)">Engine Capabilities</div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold">Built Like a Real AI SaaS Product</h2>
+          </div>
+          <button type="button" class="btn-chip" data-view-target="insights">Explore real ML evaluation →</button>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="glass-card glass-hover p-6 space-y-2.5">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style="background:rgba(99,102,241,0.18);color:#818cf8">📄</div>
+            <h3 class="font-display font-semibold text-lg">Multi-Format Parser</h3>
+            <p class="text-sm" style="color:var(--text-secondary)">Extracts clean text from PDF, DOCX (including tables), TXT, or pasted text while gracefully flagging scanned image PDFs.</p>
+          </div>
+
+          <div class="glass-card glass-hover p-6 space-y-2.5">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style="background:rgba(34,211,238,0.16);color:#22d3ee">🧠</div>
+            <h3 class="font-display font-semibold text-lg">Career Track Classifier</h3>
+            <p class="text-sm" style="color:var(--text-secondary)">Unigram + bigram TF-IDF pipeline with balanced Logistic Regression outputting real probability distributions across 10 roles.</p>
+          </div>
+
+          <div class="glass-card glass-hover p-6 space-y-2.5">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style="background:rgba(16,185,129,0.16);color:#34d399">🎯</div>
+            <h3 class="font-display font-semibold text-lg">JD Cosine Similarity</h3>
+            <p class="text-sm" style="color:var(--text-secondary)">Computes exact vector similarity between your resume and any target Job Description, surfacing missing JD keywords.</p>
+          </div>
+
+          <div class="glass-card glass-hover p-6 space-y-2.5">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style="background:rgba(139,92,246,0.18);color:#a78bfa">⚡</div>
+            <h3 class="font-display font-semibold text-lg">Boundary-Safe Skill Engine</h3>
+            <p class="text-sm" style="color:var(--text-secondary)">Normalizes aliases and prevents false positives (never confuses "r" inside "react" or "go" inside "good").</p>
+          </div>
+
+          <div class="glass-card glass-hover p-6 space-y-2.5">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style="background:rgba(245,158,11,0.16);color:#fbbf24">📊</div>
+            <h3 class="font-display font-semibold text-lg">Explainable ATS Rubric</h3>
+            <p class="text-sm" style="color:var(--text-secondary)">Breaks every score into 5 transparent weights: semantic alignment, skill coverage, sections, impact metrics, and readability.</p>
+          </div>
+
+          <div class="glass-card glass-hover p-6 space-y-2.5">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg" style="background:rgba(244,63,94,0.15);color:#fb7185">🎓</div>
+            <h3 class="font-display font-semibold text-lg">A4 Print-Ready Report</h3>
+            <p class="text-sm" style="color:var(--text-secondary)">Embedded 26-section academic project report hydrated with live evaluation metrics and one-click PDF export.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Step Pipeline Strip -->
+      <div class="glass-card p-6 sm:p-8 reveal">
+        <div class="text-xs font-mono uppercase tracking-widest mb-2" style="color:var(--accent-cyan)">Behind The Scenes</div>
+        <h2 class="font-display text-xl sm:text-2xl font-bold mb-6">How Every Analysis Flows Through Python</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl" style="background:var(--bg-input);border:1px solid var(--border-subtle)">
+            <div class="font-mono text-xs mb-1.5" style="color:var(--accent-indigo)">01 / INGEST</div>
+            <div class="font-semibold text-sm mb-1">Parse &amp; Validate</div>
+            <div class="text-xs" style="color:var(--text-muted)">Pydantic + pypdf/python-docx verify size, format, and clean text.</div>
+          </div>
+          <div class="p-4 rounded-2xl" style="background:var(--bg-input);border:1px solid var(--border-subtle)">
+            <div class="font-mono text-xs mb-1.5" style="color:var(--accent-violet)">02 / NLP CLEAN</div>
+            <div class="font-semibold text-sm mb-1">Tokenize &amp; Audit</div>
+            <div class="text-xs" style="color:var(--text-muted)">Preserves C++, Node.js, CI/CD while detecting sections &amp; metrics.</div>
+          </div>
+          <div class="p-4 rounded-2xl" style="background:var(--bg-input);border:1px solid var(--border-subtle)">
+            <div class="font-mono text-xs mb-1.5" style="color:var(--accent-cyan)">03 / ML INFER</div>
+            <div class="font-semibold text-sm mb-1">Vectorize &amp; Classify</div>
+            <div class="text-xs" style="color:var(--text-muted)">TF-IDF cosine similarity + Logistic Regression role probabilities.</div>
+          </div>
+          <div class="p-4 rounded-2xl" style="background:var(--bg-input);border:1px solid var(--border-subtle)">
+            <div class="font-mono text-xs mb-1.5" style="color:var(--accent-emerald)">04 / EXPLAIN</div>
+            <div class="font-semibold text-sm mb-1">Score &amp; Persist</div>
+            <div class="text-xs" style="color:var(--text-muted)">Weighted ATS rubric, tailored tips, saved in SQLite history.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 2: LIVE AI DEMO (CORE INTERACTION)
+         =================================================================== -->
+    <section id="view-demo" class="app-view space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-widest mb-1" style="color:var(--accent-cyan)">Interactive Python AI Engine</div>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold">Live Resume Analyzer &amp; Matcher</h1>
+          <p class="text-sm mt-1" style="color:var(--text-secondary)">Runs directly against our FastAPI <span class="font-mono">/api/v1/analyze</span> and <span class="font-mono">/api/v1/analyze-file</span> endpoints—zero simulated data.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 items-center">
+          <span class="text-xs" style="color:var(--text-muted)">One-click demo samples:</span>
+          <div id="sample-chips" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <!-- Input Studio -->
+        <div class="lg:col-span-5 glass-card-strong p-5 sm:p-6">
+          <form id="analyze-form" class="space-y-5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="seg-tabs" role="tablist">
+                <button type="button" class="seg-tab active" data-input-mode="text">Paste Text</button>
+                <button type="button" class="seg-tab" data-input-mode="file">Upload PDF / DOCX</button>
+              </div>
+              <span class="text-[11px] font-mono" style="color:var(--text-muted)">Max 5 MB</span>
+            </div>
+
+            <!-- Text Mode -->
+            <div id="panel-text-input" class="space-y-2">
+              <label for="resume-text" class="text-xs font-semibold uppercase tracking-wider" style="color:var(--text-secondary)">Resume Content *</label>
+              <textarea id="resume-text" rows="10" class="field-input font-mono text-xs" placeholder="Paste your resume text here, or click a sample profile above for an instant live test..."></textarea>
+            </div>
+
+            <!-- File Upload Mode -->
+            <div id="panel-file-input" class="hidden space-y-2">
+              <label class="text-xs font-semibold uppercase tracking-wider" style="color:var(--text-secondary)">Upload Resume File *</label>
+              <div id="file-dropzone" class="dropzone">
+                <input id="resume-file" type="file" accept=".pdf,.docx,.txt" class="hidden" />
+                <div class="text-3xl mb-2">📎</div>
+                <div class="text-sm font-semibold" style="color:var(--text-primary)">Drop PDF, DOCX, or TXT here</div>
+                <div class="text-xs mt-1" style="color:var(--text-muted)">or click to browse from your computer</div>
+                <div id="selected-file-name" class="hidden mt-3 inline-block px-3 py-1 rounded-full text-xs font-mono" style="background:rgba(34,211,238,0.14);color:#22d3ee"></div>
+              </div>
+            </div>
+
+            <!-- Target Role & Label -->
+            <div class="grid sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="target-role-select" class="text-xs font-semibold uppercase tracking-wider block mb-1.5" style="color:var(--text-secondary)">Target Role</label>
+                <select id="target-role-select" class="field-input text-xs"></select>
+              </div>
+              <div>
+                <label for="candidate-label" class="text-xs font-semibold uppercase tracking-wider block mb-1.5" style="color:var(--text-secondary)">Label (Optional)</label>
+                <input id="candidate-label" type="text" class="field-input text-xs" placeholder="e.g., Priya ML Draft" />
+              </div>
+            </div>
+
+            <!-- Optional Job Description -->
+            <div>
+              <label for="jd-text" class="text-xs font-semibold uppercase tracking-wider block mb-1.5" style="color:var(--text-secondary)">Target Job Description <span style="color:var(--text-muted);font-weight:400">(Optional — enables Cosine JD Match)</span></label>
+              <textarea id="jd-text" rows="4" class="field-input text-xs" placeholder="Paste a job posting to measure exact TF-IDF cosine similarity and missing JD skills..."></textarea>
+            </div>
+
+            <button id="btn-analyze" type="submit" class="btn-primary w-full !py-3.5 text-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              Analyze With Python AI Model
+            </button>
+
+            <!-- Live Processing Stepper -->
+            <div id="processing-indicator" class="hidden space-y-1.5 pt-2">
+              <div class="proc-step"><span class="spinner !w-3.5 !h-3.5"></span> Extracting &amp; normalizing text</div>
+              <div class="proc-step"><span class="spinner !w-3.5 !h-3.5"></span> Running TF-IDF vectorizer &amp; cosine similarity</div>
+              <div class="proc-step"><span class="spinner !w-3.5 !h-3.5"></span> Predicting career probabilities (LogReg)</div>
+              <div class="proc-step"><span class="spinner !w-3.5 !h-3.5"></span> Building ATS rubric &amp; saving to SQLite</div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Results Column -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Empty Placeholder -->
+          <div id="results-empty" class="glass-card p-10 text-center space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center text-3xl" style="background:var(--brand-gradient-soft);border:1px solid var(--border-glow)">✨</div>
+            <h2 class="font-display text-2xl font-bold">Ready for Live AI Analysis</h2>
+            <p class="text-sm max-w-md mx-auto" style="color:var(--text-secondary)">
+              Choose one of the sample resumes above, paste your own text, or upload a PDF/DOCX file, then click <strong>Analyze With Python AI Model</strong>.
+            </p>
+            <div class="flex flex-wrap justify-center gap-2 text-xs font-mono" style="color:var(--text-muted)">
+              <span class="px-2.5 py-1 rounded-full" style="background:var(--bg-input);border:1px solid var(--border-subtle)">Real scikit-learn Inference</span>
+              <span class="px-2.5 py-1 rounded-full" style="background:var(--bg-input);border:1px solid var(--border-subtle)">Explainable Scores</span>
+              <span class="px-2.5 py-1 rounded-full" style="background:var(--bg-input);border:1px solid var(--border-subtle)">SQLite History</span>
+            </div>
+          </div>
+
+          <!-- Populated Results Dashboard -->
+          <div id="results-dashboard" class="hidden space-y-6">
+            <!-- Header Card + AI Explanation -->
+            <div class="glass-card-strong p-6 space-y-4" style="border-color:var(--border-glow)">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h2 id="res-candidate" class="font-display text-2xl font-bold">—</h2>
+                  <p id="res-meta" class="text-xs font-mono mt-0.5" style="color:var(--text-muted)">—</p>
+                </div>
+                <span id="res-grade-badge" class="skill-badge skill-match text-xs font-semibold">—</span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
+                <div class="text-center space-y-1.5">
+                  <div class="gauge-wrap">
+                    <svg class="gauge-svg" viewBox="0 0 120 120">
+                      <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+                      <circle id="gauge-ats-circle" class="gauge-fill" cx="60" cy="60" r="52" stroke="#10b981"></circle>
+                    </svg>
+                    <div class="gauge-center">
+                      <span id="gauge-ats-val" class="font-display font-bold text-xl">0</span>
+                      <span class="text-[10px]" style="color:var(--text-muted)">/ 100</span>
+                    </div>
+                  </div>
+                  <div class="text-xs font-semibold">ATS Score</div>
+                </div>
+
+                <div class="text-center space-y-1.5">
+                  <div class="gauge-wrap">
+                    <svg class="gauge-svg" viewBox="0 0 120 120">
+                      <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+                      <circle id="gauge-role-circle" class="gauge-fill" cx="60" cy="60" r="52" stroke="#22d3ee"></circle>
+                    </svg>
+                    <div class="gauge-center">
+                      <span id="gauge-role-val" class="font-display font-bold text-xl">0%</span>
+                      <span class="text-[10px]" style="color:var(--text-muted)">FIT</span>
+                    </div>
+                  </div>
+                  <div class="text-xs font-semibold">Role Match</div>
+                </div>
+
+                <div class="text-center space-y-1.5">
+                  <div class="gauge-wrap">
+                    <svg class="gauge-svg" viewBox="0 0 120 120">
+                      <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+                      <circle id="gauge-skill-circle" class="gauge-fill" cx="60" cy="60" r="52" stroke="#8b5cf6"></circle>
+                    </svg>
+                    <div class="gauge-center">
+                      <span id="gauge-skill-val" class="font-display font-bold text-xl">0%</span>
+                      <span class="text-[10px]" style="color:var(--text-muted)">SKILLS</span>
+                    </div>
+                  </div>
+                  <div class="text-xs font-semibold">Skill Coverage</div>
+                </div>
+
+                <div class="text-center space-y-1.5">
+                  <div class="gauge-wrap">
+                    <svg class="gauge-svg" viewBox="0 0 120 120">
+                      <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+                      <circle id="gauge-jd-circle" class="gauge-fill" cx="60" cy="60" r="52" stroke="#6366f1"></circle>
+                    </svg>
+                    <div class="gauge-center">
+                      <span id="gauge-jd-val" class="font-display font-bold text-xl">N/A</span>
+                      <span class="text-[10px]" style="color:var(--text-muted)">COSINE</span>
+                    </div>
+                  </div>
+                  <div id="gauge-jd-caption" class="text-xs font-semibold">JD Similarity</div>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl text-xs leading-relaxed" style="background:var(--brand-gradient-soft);border:1px solid var(--border-glow);color:var(--text-primary)">
+                <strong class="font-mono uppercase text-[10px] tracking-wider block mb-1" style="color:var(--accent-cyan)">AI Explanation</strong>
+                <span id="res-explanation">—</span>
+              </div>
+            </div>
+
+            <!-- Interactive Charts Row -->
+            <div class="grid md:grid-cols-2 gap-5">
+              <div class="glass-card p-5 space-y-3">
+                <h3 class="font-display font-semibold text-sm">Top Career Track Matches</h3>
+                <div class="h-60"><canvas id="chart-role-matches"></canvas></div>
+              </div>
+              <div class="glass-card p-5 space-y-3">
+                <h3 class="font-display font-semibold text-sm">ATS Component Radar</h3>
+                <div class="h-60"><canvas id="chart-score-breakdown"></canvas></div>
+              </div>
+            </div>
+
+            <!-- Skill Gap Matrix -->
+            <div class="glass-card p-6 space-y-5">
+              <div class="grid md:grid-cols-3 gap-5 items-center">
+                <div class="h-52"><canvas id="chart-skill-coverage"></canvas></div>
+                <div class="md:col-span-2 space-y-4">
+                  <div>
+                    <div class="text-xs font-semibold mb-2" style="color:var(--accent-emerald)">✓ Matched Core Skills</div>
+                    <div id="res-matched-core" class="flex flex-wrap gap-1.5"></div>
+                  </div>
+                  <div>
+                    <div class="text-xs font-semibold mb-2" style="color:var(--accent-rose)">✕ Missing Core Skills</div>
+                    <div id="res-missing-core" class="flex flex-wrap gap-1.5"></div>
+                  </div>
+                  <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                    <div>
+                      <div class="text-xs font-semibold mb-1.5" style="color:var(--text-secondary)">Matched Preferred</div>
+                      <div id="res-matched-pref" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                    <div>
+                      <div class="text-xs font-semibold mb-1.5" style="color:var(--accent-amber)">Missing Preferred</div>
+                      <div id="res-missing-pref" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Custom JD Gap Panel -->
+            <div id="res-jd-panel" class="hidden glass-card p-6 space-y-4">
+              <h3 class="font-display font-semibold text-base">Job Description Keyword &amp; Skill Comparison</h3>
+              <div class="grid sm:grid-cols-3 gap-4">
+                <div>
+                  <div class="text-xs font-semibold mb-2" style="color:var(--accent-emerald)">Matched JD Skills</div>
+                  <div id="res-jd-matched" class="flex flex-wrap gap-1.5"></div>
+                </div>
+                <div>
+                  <div class="text-xs font-semibold mb-2" style="color:var(--accent-rose)">Missing JD Skills</div>
+                  <div id="res-jd-missing" class="flex flex-wrap gap-1.5"></div>
+                </div>
+                <div>
+                  <div class="text-xs font-semibold mb-2" style="color:var(--accent-amber)">Other Missing JD Terms</div>
+                  <div id="res-jd-keywords" class="flex flex-wrap gap-1.5"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Score Breakdown Progress Bars -->
+            <div class="glass-card p-6 space-y-4">
+              <h3 class="font-display font-semibold text-base">Explainable Score Breakdown (Sum = ATS Score)</h3>
+              <div id="res-breakdown-bars" class="space-y-4"></div>
+            </div>
+
+            <!-- Section Audit & Writing Signals -->
+            <div class="grid md:grid-cols-2 gap-5">
+              <div class="glass-card p-5 space-y-3">
+                <h3 class="font-display font-semibold text-sm">ATS Structure &amp; Section Audit</h3>
+                <div id="res-section-audit" class="grid grid-cols-1 gap-2"></div>
+              </div>
+
+              <div class="glass-card p-5 space-y-4">
+                <h3 class="font-display font-semibold text-sm">Writing &amp; Impact Signals</h3>
+                <div class="grid grid-cols-3 gap-2.5 text-center">
+                  <div class="p-3 rounded-xl" style="background:var(--bg-input);border:1px solid var(--border-subtle)">
+                    <div id="res-word-count" class="font-mono font-bold text-lg">0</div>
+                    <div class="text-[10px]" style="color:var(--text-muted)">Words</div>
+                  </div>
+                  <div class="p-3 rounded-xl" style="background:var(--bg-input);border:1px solid var(--border-subtle)">
+                    <div id="res-bullets" class="font-mono font-bold text-lg">0</div>
+                    <div class="text-[10px]" style="color:var(--text-muted)">Bullets</div>
+                  </div>
+                  <div class="p-3 rounded-xl" style="background:var(--bg-input);border:1px solid var(--border-subtle)">
+                    <div id="res-metrics-count" class="font-mono font-bold text-lg" style="color:var(--accent-cyan)">0</div>
+                    <div class="text-[10px]" style="color:var(--text-muted)">Metrics</div>
+                  </div>
+                </div>
+                <div class="text-xs px-3 py-2 rounded-lg font-mono" style="background:var(--bg-input);color:var(--text-secondary)" id="res-readability-band">—</div>
+                <div>
+                  <div class="text-xs font-semibold mb-1.5" style="color:var(--text-secondary)">Action Verbs Detected</div>
+                  <div id="res-action-verbs" class="flex flex-wrap gap-1.5"></div>
+                </div>
+                <div>
+                  <div class="text-xs font-semibold mb-1.5" style="color:var(--accent-amber)">Weak Phrases to Replace</div>
+                  <div id="res-weak-phrases" class="flex flex-wrap gap-1.5"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actionable Recommendations -->
+            <div class="glass-card p-6 space-y-4">
+              <h3 class="font-display font-semibold text-base">Prioritized Improvement Roadmap</h3>
+              <div id="res-recommendations" class="grid sm:grid-cols-2 gap-3.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 3: MODEL INSIGHTS (REAL METRICS FROM metrics.json)
+         =================================================================== -->
+    <section id="view-insights" class="app-view space-y-8">
+      <div>
+        <div class="text-xs font-mono uppercase tracking-widest mb-1" style="color:var(--accent-cyan)">Verified Offline Evaluation</div>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold">Model Insights &amp; Evaluation Metrics</h1>
+        <p class="text-sm mt-1" style="color:var(--text-secondary)">
+          Every number below is loaded live from <span class="font-mono">backend/artifacts/metrics.json</span>, generated by running <span class="font-mono">backend/scripts/train_model.py</span>.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card p-5">
+          <div class="text-xs" style="color:var(--text-muted)">Hold-Out Accuracy (20%)</div>
+          <div id="mi-accuracy" class="font-display text-3xl font-bold mt-1 text-gradient">—</div>
+        </div>
+        <div class="glass-card p-5">
+          <div class="text-xs" style="color:var(--text-muted)">Weighted F1-Score</div>
+          <div id="mi-f1" class="font-display text-3xl font-bold mt-1" style="color:var(--accent-emerald)">—</div>
+        </div>
+        <div class="glass-card p-5">
+          <div class="text-xs" style="color:var(--text-muted)">Top-3 Role Accuracy</div>
+          <div id="mi-top3" class="font-display text-3xl font-bold mt-1" style="color:var(--accent-cyan)">—</div>
+        </div>
+        <div class="glass-card p-5">
+          <div class="text-xs" style="color:var(--text-muted)">5-Fold CV F1 (Mean ± SD)</div>
+          <div id="mi-cv" class="font-display text-2xl font-bold mt-2" style="color:var(--text-primary)">—</div>
+        </div>
+      </div>
+
+      <div class="glass-card p-6 space-y-4">
+        <div class="flex flex-wrap justify-between gap-2 items-center">
+          <div>
+            <h2 id="mi-model-name" class="font-display text-xl font-bold">TF-IDF + Balanced Logistic Regression</h2>
+            <p id="mi-vocab" class="text-xs font-mono mt-0.5" style="color:var(--text-muted)">—</p>
+          </div>
+          <span class="skill-badge skill-neutral font-mono">Stratified 80/20 + 5-Fold CV</span>
+        </div>
+        <div class="h-72"><canvas id="chart-model-f1"></canvas></div>
+        <p id="mi-note" class="text-xs leading-relaxed" style="color:var(--text-muted)"></p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 glass-card p-5 overflow-x-auto">
+          <h3 class="font-display font-semibold text-base mb-3">Per-Class Classification Report</h3>
+          <table class="data-table">
+            <thead>
+              <tr><th>Career Track</th><th>Prec.</th><th>Recall</th><th>F1</th><th>Sup.</th></tr>
+            </thead>
+            <tbody id="mi-per-class-body"></tbody>
+          </table>
+        </div>
+        <div class="lg:col-span-7 glass-card p-5 overflow-x-auto">
+          <h3 class="font-display font-semibold text-base mb-1">Hold-Out Confusion Matrix</h3>
+          <p class="text-xs mb-3" style="color:var(--text-muted)">Green diagonal cells = correct predictions; rose off-diagonal cells = misclassifications.</p>
+          <div id="mi-confusion-matrix"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 4: ANALYSIS HISTORY (SQLITE)
+         =================================================================== -->
+    <section id="view-history" class="app-view space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-widest mb-1" style="color:var(--accent-cyan)">SQLite Persistent Storage</div>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold">Saved Analysis History</h1>
+          <p class="text-sm mt-1" style="color:var(--text-secondary)">Reload any previous scan back into the Live AI Demo or remove old records.</p>
+        </div>
+        <button id="btn-refresh-history" type="button" class="btn-secondary !py-2 !px-4 text-xs">↻ Refresh History</button>
+      </div>
+
+      <div class="glass-card p-5 overflow-x-auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Candidate / Source</th>
+              <th>Predicted Role</th>
+              <th>ATS</th>
+              <th>Skill Cov.</th>
+              <th>Timestamp (UTC)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="history-table-body"></tbody>
+        </table>
+        <div id="history-empty" class="text-center py-10 space-y-2">
+          <div class="text-2xl">🗂️</div>
+          <div class="text-sm font-semibold">No saved analyses yet</div>
+          <p class="text-xs" style="color:var(--text-muted)">Run a scan in the Live AI Demo to see real records persisted in SQLite.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 5: INTEGRATED 26-SECTION ACADEMIC PROJECT REPORT (A4 PRINTABLE)
+         =================================================================== -->
+    <section id="view-report" class="app-view space-y-6">
+      <div class="no-print flex flex-wrap items-center justify-between gap-4 max-w-[960px] mx-auto">
+        <div>
+          <div class="text-xs font-mono uppercase tracking-widest" style="color:var(--accent-cyan)">Academic Submission Document</div>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold">Integrated Field Project Report</h1>
+          <p class="text-xs mt-0.5" style="color:var(--text-muted)">Edit names &amp; college once inside <span class="font-mono">frontend/js/project-config.js</span>. Prints cleanly to A4 PDF.</p>
+        </div>
+        <button type="button" class="btn-primary" data-action="print-report">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Print / Save as PDF (A4)
+        </button>
+      </div>
+
+      <article class="report-paper" id="academic-report">
+        <!-- 1–5. COVER PAGE, TITLE, TEAM, TEACHER, COLLEGE & DEPARTMENT -->
+        <div class="report-cover">
+          <div class="space-y-2">
+            <div class="text-xs font-mono uppercase tracking-[0.22em]" style="color:var(--accent-cyan)">Academic Field Project Report</div>
+            <div class="text-sm font-semibold" data-cfg="collegeName">[College Name]</div>
+            <div class="text-xs" style="color:var(--text-muted)" data-cfg="departmentName">[Department Name]</div>
+          </div>
+
+          <div class="my-8 space-y-3">
+            <div class="text-xs uppercase tracking-widest font-semibold" style="color:var(--text-muted)" data-cfg="subject">Python with AI</div>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold leading-tight text-gradient" data-cfg="projectTitle">Smart AI Resume Analyzer &amp; Career Matcher</h1>
+            <p class="text-sm max-w-xl mx-auto" style="color:var(--text-secondary)" data-cfg="subtitle">An Explainable NLP &amp; Machine Learning Platform for ATS Readiness, Skill-Gap Analysis, and Career Track Prediction</p>
+          </div>
+
+          <div class="max-w-lg mx-auto w-full text-left mb-6">
+            <div class="text-xs uppercase tracking-wider font-semibold mb-2 text-center" style="color:var(--text-muted)">Submitted By (Team of 3)</div>
+            <table class="data-table">
+              <thead><tr><th>#</th><th>Student Name</th><th>Roll No.</th><th>Project Role</th></tr></thead>
+              <tbody id="report-team-rows"></tbody>
+            </table>
+          </div>
+
+          <div class="space-y-1 text-xs">
+            <div><span style="color:var(--text-muted)">Subject Teacher / Guide:</span> <strong data-cfg="teacherName">[Subject Teacher Name]</strong> (<span data-cfg="teacherDesignation">Assistant Professor</span>)</div>
+            <div><span style="color:var(--text-muted)">Academic Year:</span> <strong data-cfg="academicYear">[Academic Year]</strong></div>
+          </div>
+        </div>
+
+        <!-- 6. ABSTRACT -->
+        <div class="report-section-block">
+          <h2 class="report-h">1. Abstract</h2>
+          <p>
+            <strong>TalentLens AI (Smart AI Resume Analyzer &amp; Career Matcher)</strong> is a full-stack web application built with Python, FastAPI, scikit-learn, and a responsive modern interface to solve the opacity of automated resume screening. The system accepts PDF, DOCX, TXT, or plain-text resumes alongside an optional target Job Description (JD), extracts structured signals through boundary-aware NLP preprocessing, computes exact <strong>TF-IDF Cosine Similarity</strong>, predicts best-fitting technology career tracks via a trained <strong>Logistic Regression classifier</strong>, and produces an explainable five-component ATS Readiness Score with prioritized upskilling recommendations. Results are persisted in SQLite for history tracking. The entire pipeline executes offline without paid external LLM APIs, ensuring reproducibility, academic transparency, and fast local performance.
+          </p>
+        </div>
+
+        <!-- 7. INTRODUCTION -->
+        <div class="report-section-block">
+          <h2 class="report-h">2. Introduction</h2>
+          <p>
+            Recruitment has evolved from manual CV reading to automated Applicant Tracking Systems (ATS) that rank hundreds of applications per opening. While efficient for employers, these systems provide little transparency to students and early-career applicants. This field project demonstrates how practical Python programming, Natural Language Processing (NLP), supervised Machine Learning, and clean full-stack web architecture combine into a real-world career readiness tool.
+          </p>
+        </div>
+
+        <!-- 8. PROBLEM STATEMENT -->
+        <div class="report-section-block">
+          <h2 class="report-h">3. Problem Statement</h2>
+          <p>
+            Students and job seekers frequently experience silent rejections because their resumes lack role-specific keywords, standard ATS sections, or measurable achievement signals. Existing commercial analyzers either require paid subscriptions or return opaque scores without explaining <em>why</em> a resume matched or missed a role. There is a clear need for an accessible, explainable, open-source platform that quantifies resume-to-role alignment and guides actionable improvements.
+          </p>
+        </div>
+
+        <!-- 9. OBJECTIVES -->
+        <div class="report-section-block">
+          <h2 class="report-h">4. Objectives</h2>
+          <ul class="list-disc pl-6 space-y-1">
+            <li>Parse PDF, DOCX, and TXT resumes reliably while validating invalid or scanned image-only inputs.</li>
+            <li>Preserve technical vocabulary (e.g., <span class="font-mono">C++</span>, <span class="font-mono">Node.js</span>, <span class="font-mono">CI/CD</span>) during NLP preprocessing.</li>
+            <li>Train and rigorously evaluate a genuine supervised career-track classifier using stratified validation.</li>
+            <li>Compute mathematically grounded TF-IDF cosine similarity between resumes, career profiles, and custom Job Descriptions.</li>
+            <li>Deliver an explainable ATS readiness score breakdown, skill-gap matrix, and actionable improvement roadmap.</li>
+            <li>Present an impressive, responsive SaaS-grade UI with persistent SQLite history and a print-ready A4 project report.</li>
+          </ul>
+        </div>
+
+        <!-- 10. EXISTING SYSTEM -->
+        <div class="report-section-block">
+          <h2 class="report-h">5. Existing System</h2>
+          <p>
+            Conventional approaches include manual peer review (slow and subjective), basic keyword finders (prone to false positives such as matching short tokens inside unrelated words), and paid SaaS/LLM resume checkers (expensive, internet-dependent, and black-box in nature). Most cannot be inspected, retrained, or explained mathematically during academic evaluation.
+          </p>
+        </div>
+
+        <!-- 11. PROPOSED SYSTEM -->
+        <div class="report-section-block">
+          <h2 class="report-h">6. Proposed System</h2>
+          <p>
+            The proposed system provides an integrated FastAPI + scikit-learn engine paired with an intuitive single-page dashboard. It performs multi-format parsing, taxonomy-driven alias normalization, hybrid role scoring (combining calibrated Logistic Regression probabilities with TF-IDF profile similarity), custom JD matching, ATS section/metric auditing, and SQLite record management.
+          </p>
+        </div>
+
+        <!-- 12. SYSTEM REQUIREMENTS -->
+        <div class="report-section-block">
+          <h2 class="report-h">7. System Requirements</h2>
+          <h3 class="report-sub">Hardware Requirements</h3>
+          <ul class="list-disc pl-6">
+            <li>Processor: Dual-core CPU (Intel Core i3 / AMD Ryzen 3 or higher)</li>
+            <li>RAM: Minimum 4 GB (8 GB recommended for smooth browser + IDE multitasking)</li>
+            <li>Storage: At least 500 MB free disk space for Python virtual environment and ML libraries</li>
+          </ul>
+          <h3 class="report-sub">Software Requirements</h3>
+          <ul class="list-disc pl-6">
+            <li>Operating System: Windows 10/11, Linux, or macOS</li>
+            <li>Python 3.10+ (verified on Python 3.14.2) with <span class="font-mono">venv</span> and <span class="font-mono">pip</span></li>
+            <li>Modern Web Browser (Google Chrome, Microsoft Edge, or Firefox)</li>
+          </ul>
+        </div>
+
+        <!-- 13. TECHNOLOGY STACK -->
+        <div class="report-section-block">
+          <h2 class="report-h">8. Technology Stack</h2>
+          <table class="data-table">
+            <thead><tr><th>Layer</th><th>Technologies Used</th><th>Justification</th></tr></thead>
+            <tbody>
+              <tr><td>Backend Framework</td><td>FastAPI, Uvicorn, Pydantic v2</td><td>High performance, automatic Swagger docs, strict input validation</td></tr>
+              <tr><td>AI / ML &amp; NLP</td><td>scikit-learn, NumPy, Pandas, joblib</td><td>Proven CPU-friendly TF-IDF &amp; Logistic Regression stack, zero paid APIs</td></tr>
+              <tr><td>Document Parsing</td><td>pypdf, python-docx, python-multipart</td><td>Reliable extraction from PDF, DOCX tables, and TXT uploads</td></tr>
+              <tr><td>Database</td><td>SQLite (built-in <span class="font-mono">sqlite3</span>)</td><td>Zero-configuration relational persistence ideal for academic deployments</td></tr>
+              <tr><td>Frontend UI</td><td>HTML5, Tailwind CSS, Vanilla JS, Chart.js</td><td>Responsive, cinematic SaaS styling with zero Node build friction</td></tr>
+              <tr><td>Testing</td><td>pytest, httpx (TestClient)</td><td>Automated unit &amp; REST API integration verification</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 14. METHODOLOGY -->
+        <div class="report-section-block">
+          <h2 class="report-h">9. Methodology</h2>
+          <p>
+            Development followed an iterative Agile workflow: (1) Curate 10 industry career profiles, a categorized skill/alias taxonomy, and a balanced 200-sample labeled resume corpus; (2) Implement shared NLP cleaning so training and live inference share identical tokenization; (3) Train a TF-IDF (unigrams + bigrams, sublinear TF) + Balanced Logistic Regression pipeline and evaluate using both an 80/20 stratified hold-out split and 5-fold stratified cross-validation; (4) Expose modular FastAPI endpoints with SQLite persistence; (5) Connect a responsive dashboard with Chart.js visualizations and verify end-to-end with automated tests and browser checks.
+          </p>
+        </div>
+
+        <!-- 15. SYSTEM ARCHITECTURE DIAGRAM (SVG) -->
+        <div class="report-section-block report-page-break">
+          <h2 class="report-h">10. System Architecture Diagram</h2>
+          <div class="report-diagram-box">
+            <svg viewBox="0 0 820 260" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#94a3b8"/>
+                </marker>
+              </defs>
+              <!-- Nodes -->
+              <rect class="diag-node" x="18" y="92" width="145" height="72" rx="12" fill="rgba(99,102,241,0.18)" stroke="#6366f1" stroke-width="1.8"/>
+              <text x="90" y="122" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600">Web Frontend</text>
+              <text x="90" y="140" text-anchor="middle" fill="#cbd5e1" font-size="9.5">HTML5 • Tailwind • JS</text>
+              <text x="90" y="153" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Chart.js • Print CSS</text>
+
+              <rect class="diag-node-alt" x="215" y="92" width="150" height="72" rx="12" fill="rgba(34,211,238,0.14)" stroke="#22d3ee" stroke-width="1.8"/>
+              <text x="290" y="122" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600">FastAPI Backend</text>
+              <text x="290" y="140" text-anchor="middle" fill="#cbd5e1" font-size="9.5">REST /api/v1/*</text>
+              <text x="290" y="153" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Pydantic Validation</text>
+
+              <rect class="diag-node" x="420" y="24" width="168" height="62" rx="12" fill="rgba(139,92,246,0.16)" stroke="#8b5cf6" stroke-width="1.8"/>
+              <text x="504" y="50" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="600">Parser &amp; NLP Service</text>
+              <text x="504" y="67" text-anchor="middle" fill="#cbd5e1" font-size="9.5">pypdf • docx • Cleaning</text>
+
+              <rect class="diag-node-alt" x="420" y="102" width="168" height="62" rx="12" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="1.8"/>
+              <text x="504" y="128" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="600">ML &amp; Scoring Engine</text>
+              <text x="504" y="145" text-anchor="middle" fill="#cbd5e1" font-size="9.5">TF-IDF • LogReg • ATS</text>
+
+              <rect class="diag-node" x="420" y="180" width="168" height="60" rx="12" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="1.8"/>
+              <text x="504" y="206" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="600">SQLite Database</text>
+              <text x="504" y="223" text-anchor="middle" fill="#cbd5e1" font-size="9.5">talentlens.db (History)</text>
+
+              <rect class="diag-node-alt" x="640" y="62" width="160" height="72" rx="12" fill="rgba(99,102,241,0.16)" stroke="#6366f1" stroke-width="1.8"/>
+              <text x="720" y="92" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="600">Artifacts &amp; Data</text>
+              <text x="720" y="110" text-anchor="middle" fill="#cbd5e1" font-size="9.5">joblib models • CSV</text>
+              <text x="720" y="123" text-anchor="middle" fill="#cbd5e1" font-size="9.5">taxonomy • metrics.json</text>
+
+              <!-- Arrows -->
+              <line x1="163" y1="128" x2="213" y2="128" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+              <line x1="365" y1="115" x2="418" y2="62" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+              <line x1="365" y1="128" x2="418" y2="132" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+              <line x1="365" y1="145" x2="418" y2="205" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+              <line x1="588" y1="56" x2="638" y2="85" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+              <line x1="588" y1="132" x2="638" y2="108" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow)"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 16. AI/ML WORKFLOW DIAGRAM (SVG) -->
+        <div class="report-section-block">
+          <h2 class="report-h">11. AI/ML Workflow Diagram</h2>
+          <div class="report-diagram-box">
+            <svg viewBox="0 0 820 128" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arrow2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#94a3b8"/>
+                </marker>
+              </defs>
+              <rect class="diag-node" x="10" y="30" width="118" height="64" rx="10" fill="rgba(99,102,241,0.16)" stroke="#6366f1" stroke-width="1.6"/>
+              <text x="69" y="58" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="600">1. Input</text>
+              <text x="69" y="75" text-anchor="middle" fill="#cbd5e1" font-size="9">PDF/DOCX/Text</text>
+
+              <rect class="diag-node-alt" x="148" y="30" width="118" height="64" rx="10" fill="rgba(139,92,246,0.16)" stroke="#8b5cf6" stroke-width="1.6"/>
+              <text x="207" y="58" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="600">2. NLP Clean</text>
+              <text x="207" y="75" text-anchor="middle" fill="#cbd5e1" font-size="9">Keep C++/JS/CI</text>
+
+              <rect class="diag-node" x="286" y="30" width="128" height="64" rx="10" fill="rgba(34,211,238,0.14)" stroke="#22d3ee" stroke-width="1.6"/>
+              <text x="350" y="58" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="600">3. TF-IDF</text>
+              <text x="350" y="75" text-anchor="middle" fill="#cbd5e1" font-size="9">1–2 n-gram Vectors</text>
+
+              <rect class="diag-node-alt" x="434" y="30" width="128" height="64" rx="10" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="1.6"/>
+              <text x="498" y="58" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="600">4. ML + Skills</text>
+              <text x="498" y="75" text-anchor="middle" fill="#cbd5e1" font-size="9">LogReg + Cosine</text>
+
+              <rect class="diag-node" x="582" y="30" width="112" height="64" rx="10" fill="rgba(245,158,11,0.14)" stroke="#f59e0b" stroke-width="1.6"/>
+              <text x="638" y="58" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="600">5. ATS Score</text>
+              <text x="638" y="75" text-anchor="middle" fill="#cbd5e1" font-size="9">5-Weight Rubric</text>
+
+              <rect class="diag-node-alt" x="714" y="30" width="96" height="64" rx="10" fill="rgba(99,102,241,0.18)" stroke="#6366f1" stroke-width="1.6"/>
+              <text x="762" y="58" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="600">6. Output</text>
+              <text x="762" y="75" text-anchor="middle" fill="#cbd5e1" font-size="9">UI + SQLite</text>
+
+              <line x1="128" y1="62" x2="146" y2="62" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow2)"/>
+              <line x1="266" y1="62" x2="284" y2="62" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow2)"/>
+              <line x1="414" y1="62" x2="432" y2="62" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow2)"/>
+              <line x1="562" y1="62" x2="580" y2="62" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow2)"/>
+              <line x1="694" y1="62" x2="712" y2="62" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrow2)"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 17. DATABASE DESIGN -->
+        <div class="report-section-block">
+          <h2 class="report-h">12. Database Design (SQLite)</h2>
+          <p>A normalized single table <span class="font-mono">analyses</span> stores summary columns for fast dashboard aggregation alongside the full structured JSON payload for exact replay.</p>
+          <table class="data-table">
+            <thead><tr><th>Column</th><th>Type</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td class="font-mono">id</td><td>INTEGER PK</td><td>Auto-increment unique identifier</td></tr>
+              <tr><td class="font-mono">candidate_label</td><td>TEXT</td><td>Candidate name or custom label</td></tr>
+              <tr><td class="font-mono">source_type / filename</td><td>TEXT</td><td>text / pdf / docx / txt origin metadata</td></tr>
+              <tr><td class="font-mono">target_role / predicted_role</td><td>TEXT</td><td>Benchmark track and ML predicted track</td></tr>
+              <tr><td class="font-mono">prediction_confidence</td><td>REAL</td><td>Top Logistic Regression probability (%)</td></tr>
+              <tr><td class="font-mono">ats_score / jd_similarity / skill_coverage</td><td>REAL</td><td>Core numeric scores (0–100)</td></tr>
+              <tr><td class="font-mono">result_json</td><td>TEXT</td><td>Serialized structured analysis breakdown</td></tr>
+              <tr><td class="font-mono">created_at</td><td>TEXT</td><td>ISO-8601 UTC timestamp (indexed)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 18. IMPLEMENTATION DETAILS -->
+        <div class="report-section-block">
+          <h2 class="report-h">13. Implementation Details</h2>
+          <p>
+            The backend enforces strict separation of concerns across <span class="font-mono">routes/</span> (HTTP controllers), <span class="font-mono">services/</span> (parsing, NLP, ML, skill matching, ATS scoring, SQLite repository, and pipeline orchestrator), <span class="font-mono">models/</span> (Pydantic schemas), and <span class="font-mono">config/</span> (environment settings). The overall ATS score uses five transparent weights: <strong>Semantic Alignment (30%)</strong>, <strong>Skill Coverage (30%)</strong>, <strong>ATS Structure &amp; Contact (15%)</strong>, <strong>Quantified Impact (15%)</strong>, and <strong>Action Verbs &amp; Readability (10%)</strong>.
+          </p>
+        </div>
+
+        <!-- 19. PYTHON LIBRARIES AND THEIR USES -->
+        <div class="report-section-block">
+          <h2 class="report-h">14. Python Libraries and Their Uses</h2>
+          <ul class="list-disc pl-6 space-y-1">
+            <li><strong>fastapi / uvicorn:</strong> Asynchronous REST API framework and ASGI web server.</li>
+            <li><strong>scikit-learn:</strong> <span class="font-mono">TfidfVectorizer</span>, <span class="font-mono">LogisticRegression</span>, <span class="font-mono">cosine_similarity</span>, stratified CV &amp; metrics.</li>
+            <li><strong>numpy / pandas:</strong> Vector operations, CSV dataset handling, and ranking utilities.</li>
+            <li><strong>joblib:</strong> Fast serialization/deserialization of trained model pipelines.</li>
+            <li><strong>pypdf / python-docx:</strong> Pure-Python text extraction from PDF and Word resumes.</li>
+            <li><strong>pydantic / python-dotenv:</strong> Request validation and environment-based configuration.</li>
+            <li><strong>pytest / httpx:</strong> Automated unit tests and FastAPI endpoint integration testing.</li>
+          </ul>
+        </div>
+
+        <!-- 20. IMPORTANT CODE SNIPPETS -->
+        <div class="report-section-block">
+          <h2 class="report-h">15. Important Code Snippets</h2>
+          <h3 class="report-sub">A. Hybrid Role Classification + Cosine Similarity (ml_service.py)</h3>
+          <pre class="report-code">probs = self.classifier.predict_proba([cleaned])[0]
+resume_vec = self.similarity_vectorizer.transform([cleaned])
+sims = cosine_similarity(resume_vec, self.role_matrix)[0]
+combined = min(100.0, (0.55 * (p * 100.0)) + (0.45 * min(100.0, raw_sim * 180.0)))</pre>
+          <h3 class="report-sub">B. Tech-Preserving NLP Preprocessor (nlp_service.py)</h3>
+          <pre class="report-code">lowered = re.sub(r"[^a-z0-9+#./\-\s]", " ", text.lower())
+tokens = [t.strip(".-/") for t in lowered.split() if t.strip(".-/") not in STOPWORDS]</pre>
+        </div>
+
+        <!-- 21. TESTING AND RESULTS (LIVE HYDRATED — NEVER FABRICATED) -->
+        <div class="report-section-block report-page-break">
+          <h2 class="report-h">16. Testing and Verified Results</h2>
+          <p>
+            The following model evaluation metrics are <strong>automatically hydrated</strong> from the latest verified execution of <span class="font-mono">backend/scripts/train_model.py</span> (<span id="rep-train-date">—</span>). No placeholder or estimated numbers are displayed.
+          </p>
+          <table class="data-table mb-4">
+            <thead><tr><th>Evaluation Metric</th><th>Verified Value</th></tr></thead>
+            <tbody>
+              <tr><td>Dataset Size / Career Classes</td><td><strong id="rep-dataset-size">—</strong> profiles across <strong id="rep-num-classes">—</strong> classes</td></tr>
+              <tr><td>TF-IDF Vocabulary Size</td><td id="rep-vocab-size" class="font-mono">—</td></tr>
+              <tr><td>Hold-Out Accuracy (20% Stratified Split)</td><td id="rep-holdout-acc" class="font-mono font-semibold">—</td></tr>
+              <tr><td>Hold-Out Weighted F1-Score</td><td id="rep-holdout-f1" class="font-mono font-semibold">—</td></tr>
+              <tr><td>Hold-Out Top-3 Role Accuracy</td><td id="rep-top3-acc" class="font-mono font-semibold">—</td></tr>
+              <tr><td>5-Fold Stratified Cross-Validation F1</td><td id="rep-cv-f1" class="font-mono font-semibold">—</td></tr>
+            </tbody>
+          </table>
+          <p id="rep-eval-note" class="text-xs italic mb-3"></p>
+          <h3 class="report-sub">Per-Class Hold-Out Metrics</h3>
+          <table class="data-table">
+            <thead><tr><th>Role</th><th>Precision</th><th>Recall</th><th>F1-Score</th><th>Support</th></tr></thead>
+            <tbody id="report-per-class-rows"></tbody>
+          </table>
+        </div>
+
+        <!-- 22. EXPECTED VS ACTUAL OUTCOMES -->
+        <div class="report-section-block">
+          <h2 class="report-h">17. Expected vs Actual Outcomes</h2>
+          <table class="data-table">
+            <thead><tr><th>Criterion</th><th>Expected Outcome</th><th>Actual Verified Status</th></tr></thead>
+            <tbody>
+              <tr><td>Real ML Inference</td><td>Live Python predictions without hardcoded scores</td><td>Verified — TF-IDF + LogisticRegression artifacts loaded in FastAPI</td></tr>
+              <tr><td>Multi-Format Upload</td><td>Parse PDF, DOCX, TXT with graceful error handling</td><td>Verified via automated tests &amp; validation checks</td></tr>
+              <tr><td>Responsive Cinematic UI</td><td>Modern dark/light SaaS dashboard across devices</td><td>Implemented with glassmorphism, Chart.js &amp; responsive grids</td></tr>
+              <tr><td>Academic PDF Export</td><td>Clean A4 report hiding web navigation chrome</td><td>Implemented via dedicated <span class="font-mono">print.css</span> stylesheet</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 23. LIMITATIONS -->
+        <div class="report-section-block">
+          <h2 class="report-h">18. Limitations</h2>
+          <ul class="list-disc pl-6 space-y-1">
+            <li>Scanned image-only PDFs lack selectable text layers and are rejected gracefully instead of running OCR.</li>
+            <li>Trained on a curated 200-profile academic dataset; real-world enterprise accuracy benefits from larger labeled corpora.</li>
+            <li>Keyword/vector matching captures lexical similarity rather than deep semantic reasoning or candidate personality.</li>
+          </ul>
+        </div>
+
+        <!-- 24. FUTURE SCOPE -->
+        <div class="report-section-block">
+          <h2 class="report-h">19. Future Scope</h2>
+          <ul class="list-disc pl-6 space-y-1">
+            <li>Integrate Tesseract OCR fallback for scanned PDF resumes.</li>
+            <li>Upgrade similarity scoring with sentence-transformer embeddings (e.g., <span class="font-mono">all-MiniLM-L6-v2</span>) for deeper paraphrasing awareness.</li>
+            <li>Add user authentication, resume version diffing, and side-by-side comparison of two drafts.</li>
+            <li>Provide faculty batch-upload mode for campus placement readiness audits.</li>
+          </ul>
+        </div>
+
+        <!-- 25. CONCLUSION -->
+        <div class="report-section-block">
+          <h2 class="report-h">20. Conclusion</h2>
+          <p>
+            TalentLens AI successfully bridges classical NLP, interpretable machine learning, modular FastAPI backend engineering, and modern cinematic UI/UX design into a single practical academic field project. By keeping every score explainable and reproducible on a standard Windows laptop, the platform empowers students to understand both their career readiness and the underlying AI techniques driving the analysis.
+          </p>
+        </div>
+
+        <!-- 26. REFERENCES -->
+        <div class="report-section-block">
+          <h2 class="report-h">21. References</h2>
+          <ol class="list-decimal pl-6 space-y-1">
+            <li>Pedregosa et al., <em>Scikit-learn: Machine Learning in Python</em>, JMLR 12, pp. 2825–2830, 2011.</li>
+            <li>Tiangolo, <em>FastAPI Official Documentation</em> — https://fastapi.tiangolo.com/</li>
+            <li>Jurafsky &amp; Martin, <em>Speech and Language Processing</em> (TF-IDF &amp; Logistic Regression chapters), 3rd ed. draft.</li>
+            <li>Chart.js Official Documentation — https://www.chartjs.org/docs/latest/</li>
+            <li>pypdf &amp; python-docx Documentation — https://pypdf.readthedocs.io/ &amp; https://python-docx.readthedocs.io/</li>
+            <li>SQLite Official Documentation — https://www.sqlite.org/docs.html</li>
+          </ol>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Application Scripts -->
+  <script src="js/project-config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/report.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

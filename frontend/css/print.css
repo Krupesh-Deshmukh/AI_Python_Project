@@ -1,0 +1,174 @@
+/* ==========================================================================
+   TalentLens AI — Academic Report A4 Print / Save as PDF Stylesheet
+   ========================================================================== */
+
+@page {
+  size: A4 portrait;
+  margin: 15mm 14mm 16mm 14mm;
+}
+
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif !important;
+    font-size: 10pt !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide all interactive UI chrome, ambient effects, and non-report sections */
+  .site-header,
+  .ambient-canvas,
+  .ambient-grid,
+  .mobile-drawer,
+  #toast-container,
+  .no-print,
+  #view-home,
+  #view-demo,
+  #view-insights,
+  #view-history {
+    display: none !important;
+  }
+
+  /* Force Report section visible regardless of active tab */
+  #view-report {
+    display: block !important;
+    opacity: 1 !important;
+    transform: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .report-paper {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  /* Academic Cover Page occupies Page 1 cleanly */
+  .report-cover {
+    background: #f8fafc !important;
+    border: 2px solid #1e293b !important;
+    color: #0f172a !important;
+    border-radius: 6px !important;
+    padding: 28mm 14mm !important;
+    min-height: 245mm !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  .text-gradient {
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    color: #1e293b !important;
+  }
+
+  .report-paper h1,
+  .report-paper h2,
+  .report-paper h3,
+  .report-paper h4,
+  .report-paper h2.report-h,
+  .report-paper h3.report-sub {
+    color: #0f172a !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  .report-paper h2.report-h {
+    border-bottom: 1.5px solid #334155 !important;
+    font-size: 13pt !important;
+    margin-top: 14pt !important;
+    padding-bottom: 3pt !important;
+  }
+
+  .report-paper p,
+  .report-paper li {
+    color: #1f2937 !important;
+    font-size: 9.8pt !important;
+    line-height: 1.55 !important;
+  }
+
+  .report-page-break {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  .print-keep-together,
+  .report-section-block,
+  .report-diagram-box,
+  .report-code,
+  table,
+  tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .report-diagram-box {
+    background: #f8fafc !important;
+    border: 1px solid #cbd5e1 !important;
+    padding: 10pt !important;
+    border-radius: 6px !important;
+  }
+
+  .report-diagram-box svg text {
+    fill: #0f172a !important;
+  }
+
+  .report-diagram-box svg rect.diag-node {
+    fill: #eef2ff !important;
+    stroke: #4338ca !important;
+  }
+
+  .report-diagram-box svg rect.diag-node-alt {
+    fill: #ecfeff !important;
+    stroke: #0e7490 !important;
+  }
+
+  .report-diagram-box svg path,
+  .report-diagram-box svg line {
+    stroke: #334155 !important;
+  }
+
+  .report-code {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    font-size: 7.5pt !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+  }
+
+  .data-table th {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    border: 1px solid #94a3b8 !important;
+    font-size: 8.5pt !important;
+    padding: 5pt 6pt !important;
+  }
+
+  .data-table td {
+    color: #1f2937 !important;
+    border: 1px solid #cbd5e1 !important;
+    font-size: 8.5pt !important;
+    padding: 5pt 6pt !important;
+  }
+}
