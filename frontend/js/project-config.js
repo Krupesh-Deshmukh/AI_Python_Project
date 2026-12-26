@@ -8,7 +8,7 @@ window.PROJECT_CONFIG = {
   // Paste your deployed Render HTTPS URL below (no trailing slash), e.g.:
   // apiBaseUrl: "https://talentlens-ai.onrender.com",
   // Leave empty ("") when running locally via FastAPI on http://127.0.0.1:8000.
-  apiBaseUrl: "",
+  apiBaseUrl: "https://talentlens-ai-dn0o.onrender.com",
 
   brandName: "TalentLens AI",
   projectTitle: "Smart AI Resume Analyzer & Career Matcher",

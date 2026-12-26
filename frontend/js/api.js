@@ -31,7 +31,7 @@
     }
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), options.timeoutMs || 30000);
+    const timeoutId = setTimeout(() => controller.abort(), options.timeoutMs || 65000);
     try {
       const response = await fetch(`${API_BASE}${path}`, {
         ...options,
